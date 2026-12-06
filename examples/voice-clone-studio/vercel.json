@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/vs-api/__bridge_status",
+      "destination": "/api/bridge-status"
+    },
+    {
+      "source": "/vs-api/:path*",
+      "destination": "/api/vs-proxy?path=:path*"
+    }
+  ]
+}

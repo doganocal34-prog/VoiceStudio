@@ -5,6 +5,7 @@ training, fine-tuning, and evaluating VoiceStudio.
 
 | Use Case | Script | Description |
 |---|---|---|
+| Voice Clone Studio web app | [voice-clone-studio/](voice-clone-studio/README.md) | Standalone web studio for consent-verified zero-shot voice cloning, TTS, speech-to-speech conversion, and AudioSeal verification |
 | Training from scratch | [run_emilia.sh](run_emilia.sh) | Full pipeline on the Emilia dataset (data check, tokenization, training) |
 | Fine-tuning | [run_finetune.sh](run_finetune.sh) | Fine-tune from a pretrained checkpoint using your own JSONL data |
 | Evaluation | [run_eval.sh](run_eval.sh) | Evaluate WER, speaker similarity, and UTMOS on standard test sets |
