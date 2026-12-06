@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npm --prefix examples/voice-clone-studio install",
+  "buildCommand": "npm --prefix examples/voice-clone-studio run build",
+  "outputDirectory": "examples/voice-clone-studio/dist"
+}

@@ -204,6 +204,34 @@ export async function probeVoiceStudioBackend(
     const res = await fetch('/vs-api/__bridge_status', {
       headers: buildBridgeHeaders(cfg),
     });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      // Static cloud deployment fallback: if user entered an HTTPS VoiceStudio URL, probe it directly
+      const directUrl = cfg.customUpstreamUrl.trim().replace(/\/+$/, '');
+      if (/^https:\/\//i.test(directUrl)) {
+        const directRes = await fetch(`${directUrl}/health`, {
+          headers: buildBridgeHeaders(cfg),
+        });
+        if (directRes.ok) {
+          return {
+            reachable: true,
+            activeMode: 'live',
+            upstream: directUrl,
+            status: directRes.status,
+            engineName: 'VoiceStudio OmniVoice (Uzak HTTPS Sunucu)',
+          };
+        }
+      }
+      return {
+        reachable: false,
+        activeMode: cfg.mode === 'live' ? 'live' : 'demo',
+        upstream: directUrl || 'Bulut Demo Ortami',
+        reason:
+          'Bulut dagitiminda Etkilesimli Demo Modu aktif. Kendi uzak VoiceStudio sunucunuzu baglamak icin Baglanti Ayarlarindan HTTPS adresini girebilirsiniz.',
+        engineName: 'Etkilesimli Demo Motoru (Web Audio DSP)',
+      };
+    }
+
     const data = (await res.json()) as {
       reachable?: boolean;
       upstream?: string;
