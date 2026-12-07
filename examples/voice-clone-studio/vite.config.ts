@@ -35,6 +35,23 @@ function voicestudioBridgePlugin(): Plugin {
     middlewares.use((req, res, next) => {
       const rawUrl = req.url || '/';
 
+      // 0. Direct 1-click download of standalone single-file index.html
+      if (rawUrl.startsWith('/download/index.html')) {
+        const standalonePath = path.resolve(__dirname, 'standalone/index.html');
+        if (!fs.existsSync(standalonePath)) {
+          res.statusCode = 404;
+          res.end('Standalone HTML henuz olusturulmadi');
+          return;
+        }
+        const stat = fs.statSync(standalonePath);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Content-Disposition', 'attachment; filename="index.html"');
+        res.setHeader('Content-Length', String(stat.size));
+        fs.createReadStream(standalonePath).pipe(res);
+        return;
+      }
+
       // 1. Serve bundled VoiceStudio sample WAVs safely without duplicating binaries
       if (rawUrl.startsWith('/repo-samples/')) {
         const rel = decodeURIComponent(rawUrl.slice('/repo-samples/'.length).split('?')[0]);

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRightLeft,
   AudioLines,
+  Download,
   FolderKanban,
   Mic2,
   Radio,
@@ -220,6 +221,19 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {typeof window !== 'undefined' &&
+              (window.location.hostname.endsWith('.e2b.app') ||
+                window.location.port === '5173') && (
+                <a
+                  href="/download/index.html"
+                  download="index.html"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-rose-500/20 transition hover:brightness-110"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  HTML Dosyasını İndir (index.html)
+                </a>
+              )}
+
             <div className="hidden items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs text-zinc-300 md:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               <span>AudioSeal Filigran & İzin Korumalı</span>
